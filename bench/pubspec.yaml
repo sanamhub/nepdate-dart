@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   benchmark_harness: 2.4.0
-  nepali_utils: 3.0.8
+  nepali_utils: 4.0.0
   nepdate:
     path: ../packages/nepdate
   nepdate_patro:
