@@ -21,7 +21,7 @@ changelog has the full history.
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in this package; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in this package; released with the family on the 1.0 line.
 
 ## 0.2.0-rc.1
 

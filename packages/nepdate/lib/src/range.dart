@@ -1,7 +1,7 @@
 part of '../nepdate.dart';
 
 /// An inclusive range of dates, from [start] to [end]. A range always has at least one day, so
-/// there is no empty range (D-01).
+/// there is no empty range.
 ///
 /// A range is an [Iterable] of every day in it, in order. Equal bounds make equal ranges.
 ///
@@ -156,7 +156,7 @@ final class NepaliDateRange extends IterableBase<NepaliDate> {
       start._serial <= other.end._serial && end._serial >= other.start._serial;
 
   /// True when one range starts the day after the other ends. A range that touches the end of the
-  /// calendar is never adjacent to a date that does not exist (D-16).
+  /// calendar is never adjacent to a date that does not exist.
   ///
   /// ```dart
   /// NepaliDateRange.forMonth(2081, 4).isAdjacentTo(NepaliDateRange.forMonth(2081, 5)); // => true
@@ -165,7 +165,7 @@ final class NepaliDateRange extends IterableBase<NepaliDate> {
       (end._serial < _maxSerial && end._serial + 1 == other.start._serial) ||
       (start._serial > 0 && start._serial - 1 == other.end._serial);
 
-  /// The dates in both ranges, or `null` when they share none (D-01).
+  /// The dates in both ranges, or `null` when they share none.
   ///
   /// ```dart
   /// NepaliDateRange.forMonth(2081, 4).intersect(NepaliDateRange.forMonth(2081, 5)); // => null

@@ -262,7 +262,7 @@ final class NepaliDate implements Comparable<NepaliDate> {
 
   /// The number of days in this date's BS year, 364 to 367.
   ///
-  /// This replaces C# `IsLeapYear()`, which follows the Gregorian year (D-12).
+  /// This replaces C# `IsLeapYear()`, which follows the Gregorian year.
   int get yearLength {
     final first = (year - kMinYear) * 12;
     return kMonthStart[first + 12] - kMonthStart[first];
@@ -395,7 +395,7 @@ final class NepaliDate implements Comparable<NepaliDate> {
   }
 
   /// The signed number of days from this date to [other]: `other - this`, positive when [other]
-  /// is later. The `-` operator has the opposite sign (D-07).
+  /// is later. The `-` operator has the opposite sign.
   ///
   /// ```dart
   /// NepaliDate.fromBs(2081, 4, 15).daysUntil(NepaliDate.fromBs(2081, 4, 16)); // => 1
@@ -429,7 +429,7 @@ final class NepaliDate implements Comparable<NepaliDate> {
   }
 
   /// The difference as the C# `-` operator gives it: `this - other`, positive when this date is
-  /// later (D-07). [DateDiff.totalDays] is `this - other`, so `a - b` is `b.diff(a)`.
+  /// later. [DateDiff.totalDays] is `this - other`, so `a - b` is `b.diff(a)`.
   ///
   /// ```dart
   /// (NepaliDate.fromBs(2081, 4, 16) - NepaliDate.fromBs(2081, 4, 15)).totalDays; // => 1

@@ -1,7 +1,7 @@
 # API
 
 Every public type and member of `nepdate` and `nepdate_patro`, grouped like the hub's
-`spec/API.md`. Argument names, defaults and errors are exact. Dates are Bikram Sambat unless the
+[API list](https://github.com/sanamhub/nepdate/blob/main/spec/API.md). Argument names, defaults and errors are exact. Dates are Bikram Sambat unless the
 name says Gregorian, and every "today" call takes a zone and an optional clock.
 
 The two packages share one version line. `nepdate` has no dependency at all and imports
@@ -34,7 +34,7 @@ A `NepaliDate` is immutable and is always a real day of the calendar, from 1901-
 | `weekday` | `Weekday get weekday` | Sunday is index 0. |
 | `dayOfYear` | `int get dayOfYear` | 1-based, counted in the BS year. |
 | `monthLength` | `int get monthLength` | 29 to 32. |
-| `yearLength` | `int get yearLength` | 364 to 367 (`D-12`). |
+| `yearLength` | `int get yearLength` | 364 to 367. |
 | `lastDayOfMonth` | `NepaliDate get lastDayOfMonth` | This year and month on its last day. |
 | `ymd` | `int get ymd` | The packed `YYYYMMDD` integer. |
 | `fiscalYear` | `FiscalYear get fiscalYear` | The containing fiscal year. |
@@ -114,7 +114,7 @@ NepaliDate.fromJson('2081-04-15').toString(); // => 2081/04/15
 
 `toJson` returns a `String`, so a `jsonEncode` of a date gives `"2081-04-15"`, and `fromJson` accepts
 that string, never a map or `null`. The object form, XML, Newtonsoft and the C# `TypeConverter` type
-are not ported (`D-11`).
+are not ported.
 
 ## Arithmetic
 
@@ -123,9 +123,9 @@ are not ported (`D-11`).
 | `addDays` | `NepaliDate addDays(int days)` | A negative value subtracts. |
 | `addMonths` | `NepaliDate addMonths(int months, {MonthOverflow overflow = MonthOverflow.clamp})` | Whole months only. |
 | `addYears` | `NepaliDate addYears(int years, {MonthOverflow overflow = MonthOverflow.clamp})` | `addMonths(12 * years)`. |
-| `daysUntil` | `int daysUntil(NepaliDate other)` | `other - this` (`D-07`). |
+| `daysUntil` | `int daysUntil(NepaliDate other)` | `other - this`. |
 | `diff` | `DateDiff diff(NepaliDate other)` | Whole years, months and days, signed. |
-| `-` | `DateDiff operator -(NepaliDate other)` | `this - other`, the C# direction (`D-07`). |
+| `-` | `DateDiff operator -(NepaliDate other)` | `this - other`, the C# direction. |
 
 `MonthOverflow.clamp` uses the last day of a shorter target month; `MonthOverflow.spill` carries the
 extra days into the next month. The breakdown counts from the earlier of the two dates.
@@ -174,7 +174,7 @@ date.diff(NepaliDate.fromBs(2081, 5, 31)).negative; // => false
 `format` accepts the standard patterns `''`, `G`, `g`, `d`, `D` and `s`, plus `yyyy` (four digits)
 and longer runs, `yy` (two digits), `MMMM` (full month), `MMM` (three-letter abbreviation), `MM`,
 `M`, `dd`, `d`, a backslash escape and a single-quoted literal. `MMM` writes `Asa` for Ashad and
-`Aso` for Ashoj (`D-04`).
+`Aso` for Ashoj.
 
 ```dart
 final date = NepaliDate.fromBs(2081, 4, 15);
@@ -215,8 +215,7 @@ The strict parser accepts ASCII and Devanagari digits, up to four digits in a gr
 separators `- / . _ \ space | ।`. Leading, trailing and repeated separators are ignored. The
 lenient parser removes era markers (`B.S.`, `V.S.`, `बि.सं.`, `वि.सं.`), `गते` and `मिति`, matches
 a month name from the closed list in English or Nepali, then reads the remaining two numbers as the
-day and the four-digit year, in either order. A two-digit year is `ambiguous`, never guessed
-(`D-06`).
+day and the four-digit year, in either order. A two-digit year is `ambiguous`, never guessed.
 
 Parse failures throw `NepDateException` with one of `ErrorKind.invalidCharacter`,
 `wrongGroupCount`, `numberTooLong`, `ambiguous`, `unrecognized`, or the date validation kinds.
@@ -242,7 +241,7 @@ in order, and it has value equality.
 
 | Member | Signature | Notes |
 |---|---|---|
-| `NepaliDateRange.of` | `NepaliDateRange.of(NepaliDate start, NepaliDate end)` | `end` before `start` throws `outOfRange` (`D-01`). |
+| `NepaliDateRange.of` | `NepaliDateRange.of(NepaliDate start, NepaliDate end)` | `end` before `start` throws `outOfRange`. |
 | `singleDay` | `static NepaliDateRange singleDay(NepaliDate date)` | One day. |
 | `fromDayCount` | `static NepaliDateRange fromDayCount(NepaliDate start, int days)` | `days` at least 1, else `ArgumentError`. |
 | `forMonth` | `static NepaliDateRange forMonth(int year, int month)` | Day 1 to month end. |
@@ -304,8 +303,8 @@ NepaliDateRange.currentCalendarYear(timeZone: 'UTC', clock: () => DateTime.utc(2
 // => 2081/01/01 - 2081/12/31
 ```
 
-`D-16` is why a range that reaches 2199-12-30 still works: the splits, the day helpers,
-`isAdjacentTo` and `intersect` never step past the data end to throw.
+A range that reaches 2199-12-30 still works: the splits, the day helpers, `isAdjacentTo` and
+`intersect` never step past the data end to throw.
 
 ## Fiscal year
 
@@ -336,7 +335,7 @@ FiscalYear.containing(NepaliDate.fromBs(2082, 2, 1)).label(); // => 2081/82
 Quarter.q4.number; // => 4
 ```
 
-`FiscalYear` replaces the C# `yearOffset` arguments and the static `GetFiscalYear*` helpers (`D-08`).
+`FiscalYear` replaces the C# `yearOffset` arguments and the static `GetFiscalYear*` helpers.
 The vector columns for fiscal start, end and quarters still match.
 
 ## Patro
@@ -370,7 +369,7 @@ publicHolidays().first.toString(); // => 2077/01/01
 publicHolidays().length; // => 294
 ```
 
-The counts come from `shared/spec/vectors/patro-summary.json`: 2,190 tithi days, 294 holidays, 1,671
+The data holds 2,190 tithi days, 294 holidays, 1,671
 event days and 3,032 events. The tithi range is 2078-01-02 to 2083-12-30; the whole data range is
 2077-01-01 to 2084-08-20.
 
