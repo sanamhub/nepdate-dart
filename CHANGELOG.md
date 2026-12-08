@@ -3,14 +3,13 @@
 All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/). Every NepDate SDK shares one `MAJOR.MINOR` line, so this
-repository joins at `0.2.0-rc.1` with the other ports
-([hub ADR-0007](https://github.com/sanamhub/nepdate/blob/main/docs/adr/0007-one-version-line-for-every-sdk.md)).
+repository joins at `0.2.0-rc.1` with the other ports.
 
 ## 1.0.0
 
 ### Changed
 
-- `nepdate_patro` requires exactly the same `nepdate` version (ADR-0011), not a caret range.
+- `nepdate_patro` requires exactly the same `nepdate` version, not a caret range.
 - `nepdate`: faster conversion, formatting and parsing, with the same results for every date.
   Measured on the reference machine, per operation: AD to BS 77 ns to 39 ns, the long Nepali date
   567 ns to 158 ns, strict parse 64 ns to 34 ns. Conversion works on the day count without going
@@ -23,7 +22,7 @@ repository joins at `0.2.0-rc.1` with the other ports
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in these packages; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in these packages; released with the family on the 1.0 line.
 
 ## 0.2.0-rc.1
 
@@ -47,7 +46,7 @@ repository joins at `0.2.0-rc.1` with the other ports
   README whose examples run in CI.
 - A benchmark of B1 to B8 against the selected pub.dev competitor and the C# baseline, with the
   competitor evidence in `docs/competitors.md`.
-- CI on Linux, macOS and Windows, the oldest supported Dart SDK, the hub's shared-check, CodeQL for
+- CI on Linux, macOS and Windows, the oldest supported Dart SDK, a check that the shared data is current, CodeQL for
   Actions, Scorecard, dependency review, a scheduled mutation run, and the release and
   verify-published workflows.
 

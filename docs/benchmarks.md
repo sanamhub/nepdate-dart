@@ -1,6 +1,6 @@
 # Benchmarks
 
-B1 to B8 of `shared/spec/BENCHMARK.md` on the machine and inputs the specification names, against
+B1 to B8 of the hub's [benchmark protocol](../shared/spec/BENCHMARK.md) on the machine and inputs the specification names, against
 `nepali_utils` 3.0.8 from pub.dev.
 
 The run is quiet: the machine was idle, the process was pinned to logical CPU 2 (affinity mask
@@ -71,4 +71,4 @@ The comparison with C# NepDate, the original library, and the target check from 
   stays in BS (B3, B4) does not allocate a `DateTime`.
 
 The competitor's usage and maturity evidence, including the 1,000 downloads in 30 days floor, is in
-[competitors.md](competitors.md). The decision is [ADR-0008](adr/0008-benchmarks-and-competitors.md).
+[competitors.md](competitors.md).

@@ -12,7 +12,7 @@ Part of the NepDate family: the shared data and spec live in the hub
 [`sanamhub/nepdate`](https://github.com/sanamhub/nepdate); the C# original is
 [NepDate](https://github.com/RajuPrasai/NepDate).
 
-> **Status:** 1.0.0. The API is stable from 1.0 (hub ADR-0009). The patro data is informational,
+> **Status:** 1.0.0. The API is stable from 1.0. The patro data is informational,
 > not an official calendar.
 
 ## Install

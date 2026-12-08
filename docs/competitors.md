@@ -1,10 +1,10 @@
 # Competitors on pub.dev
 
-`shared/spec/BENCHMARK.md` section 7 selects the libraries to compare against. Candidate search:
+Section 7 of the hub's [benchmark protocol](../shared/spec/BENCHMARK.md) selects the libraries to compare against. Candidate search:
 pub.dev search for "bikram sambat" and "nepali date", then the package page of every hit that is a
 date library rather than a widget. Usage was read on 2026-11-03 from the pub.dev package score
 endpoint (`downloadCount30Days` and `likeCount`). The usage floor for Dart is 1,000 downloads in
-the last 30 days, fixed in [ADR-0008](adr/0008-benchmarks-and-competitors.md) before ranking.
+the last 30 days, fixed before ranking.
 
 The maturity bar is the same for every language: first release at least 12 months ago, a release or
 a commit in the last 36 months, a licence, not archived, it builds on the current toolchain, and it
