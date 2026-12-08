@@ -46,15 +46,28 @@ Future<String> _latest() async {
   return version;
 }
 
-Future<void> _metadata(String version) async {
-  for (final package in ['nepdate', 'nepdate_patro']) {
+/// Whether pub.dev lists [version] of [package]. Right after a publish the listing can lag for a
+/// few minutes, so a missing version is asked again before it counts as missing.
+Future<bool> _listed(String package, String version) async {
+  const attempts = 10;
+  for (var attempt = 1; attempt <= attempts; attempt++) {
     final body = await _json('https://pub.dev/api/packages/$package');
     final versions = body['versions'];
     if (versions is! List<Object?>) _fail('$package has no versions');
-    final found = versions.any(
-      (entry) => entry is Map<String, Object?> && entry['version'] == version,
-    );
-    if (!found) _fail('$package $version is not listed');
+    if (versions.any((entry) => entry is Map<String, Object?> && entry['version'] == version)) {
+      return true;
+    }
+    if (attempt < attempts) {
+      stdout.writeln('$package $version is not listed yet; asking again in 30 s');
+      await Future<void>.delayed(const Duration(seconds: 30));
+    }
+  }
+  return false;
+}
+
+Future<void> _metadata(String version) async {
+  for (final package in ['nepdate', 'nepdate_patro']) {
+    if (!await _listed(package, version)) _fail('$package $version is not listed');
     final status = await _head('https://pub.dev/api/archives/$package-$version.tar.gz');
     if (status != 200) _fail('$package $version archive answered $status');
     stdout.writeln('$package $version: listed, archive HTTP 200');
