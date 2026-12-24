@@ -11,7 +11,7 @@ workspace:
   - bench
 
 dev_dependencies:
-  coverage: 1.16.0
+  coverage: 1.16.2
   lints: 6.1.0
   # 1.8.1 kills the run with SIGTERM at about 15 percent on the CI runner; 1.7.1 is
   # the version docs/mutation/floor.json was measured with.
