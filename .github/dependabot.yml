@@ -10,7 +10,13 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 14
-  # Dev tools only: neither package has a runtime dependency (ADR-0001).
+    groups:
+      # init and analyze must run the same version, so the CodeQL actions move in one pull request.
+      codeql:
+        patterns:
+          - github/codeql-action*
+  # One entry for the whole pub workspace, the benchmark member included: Dependabot cannot update
+  # a workspace member on its own. Neither package has a runtime dependency (ADR-0001).
   - package-ecosystem: pub
     directory: /
     schedule:
@@ -18,11 +24,9 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 14
-  # The benchmark harness and the selected competitor are pinned in the workspace member.
-  - package-ecosystem: pub
-    directory: /bench
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    cooldown:
-      default-days: 14
+    ignore:
+      # The benchmark competitor. 4.0.0 needs Dart 3.13, above the 3.11 development toolchain
+      # (ADR-0010), and docs/benchmarks.md records measurements of 3.0.8.
+      - dependency-name: nepali_utils
+        update-types:
+          - version-update:semver-major
